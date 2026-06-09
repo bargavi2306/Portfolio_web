@@ -1,0 +1,239 @@
+/* ========================================
+   Projects Section
+   ======================================== */
+
+.projects-section {
+  position: relative;
+  background: #0a0a0a;
+  padding: 100px 20px;
+  overflow: hidden;
+}
+
+.projects-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.projects-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.projects-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #f8f8f8;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.5px;
+}
+
+.projects-title-underline {
+  width: 70px;
+  height: 4px;
+  background: linear-gradient(90deg, #8a2be2, #c084fc);
+  margin: 0 auto;
+  border-radius: 2px;
+}
+
+/* Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px;
+}
+
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .projects-title {
+    font-size: 2.2rem;
+  }
+}
+
+/* Card Wrapper */
+.project-card-wrapper {
+  position: relative;
+  border-radius: 18px;
+}
+
+/* Card */
+.project-card {
+  position: relative;
+  border-radius: 18px;
+  transition: box-shadow 0.35s ease;
+}
+
+.project-card-wrapper:hover .project-card {
+  box-shadow: 0 0 30px rgba(138, 43, 226, 0.3);
+}
+
+/* Animated border pseudo-element */
+.project-card-border-anim {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--border-angle, 0deg),
+    transparent 30%,
+    #8a2be2 50%,
+    #c084fc 60%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: borderRotate 4s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@property --border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes borderRotate {
+  from {
+    --border-angle: 0deg;
+  }
+  to {
+    --border-angle: 360deg;
+  }
+}
+
+/* Card Inner (glassmorphism) */
+.project-card-inner {
+  position: relative;
+  border-radius: 18px;
+  background: rgba(75, 0, 130, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(138, 43, 226, 0.15);
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* Accent Strip */
+.project-accent-strip {
+  height: 4px;
+  background: linear-gradient(90deg, #4b0082, #8a2be2, #c084fc);
+}
+
+/* Content */
+.project-card-content {
+  padding: 32px 28px 28px;
+}
+
+/* Project Number */
+.project-number-row {
+  margin-bottom: 16px;
+}
+
+.project-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(138, 43, 226, 0.2), rgba(192, 132, 252, 0.12));
+  border: 1px solid rgba(138, 43, 226, 0.25);
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #c084fc;
+}
+
+/* Title */
+.project-card-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #f8f8f8;
+  margin: 0 0 12px 0;
+}
+
+/* Description */
+.project-card-description {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(248, 248, 248, 0.65);
+  margin: 0 0 20px 0;
+}
+
+/* Tech Badges */
+.project-tech-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.project-tech-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #c084fc;
+  background: rgba(138, 43, 226, 0.15);
+  border: 1px solid rgba(138, 43, 226, 0.25);
+  border-radius: 20px;
+  letter-spacing: 0.2px;
+}
+
+/* Buttons */
+.project-card-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.project-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.project-btn-icon {
+  font-size: 0.85rem;
+}
+
+.project-btn-primary {
+  background: linear-gradient(135deg, #8a2be2, #6a1fb5);
+  color: #f8f8f8;
+  border: none;
+}
+
+.project-btn-primary:hover {
+  background: linear-gradient(135deg, #9b3cf3, #7b27cc);
+  box-shadow: 0 4px 20px rgba(138, 43, 226, 0.35);
+}
+
+.project-btn-secondary {
+  background: transparent;
+  color: #c084fc;
+  border: 1px solid rgba(138, 43, 226, 0.35);
+}
+
+.project-btn-secondary:hover {
+  background: rgba(138, 43, 226, 0.1);
+  border-color: rgba(138, 43, 226, 0.55);
+}
